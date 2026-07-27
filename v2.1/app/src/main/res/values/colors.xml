@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark theme matching the server-core web app -->
+    <color name="background">#1e1e1e</color>
+    <color name="paper">#2d2d2d</color>
+    <color name="text">#e0e0e0</color>
+    <color name="text_dim">#9aa4bf</color>
+    <color name="accent">#4EA1FF</color>
+    <color name="accent_green">#4CAF50</color>
+    <color name="stop_red">#ff5252</color>
+    <color name="cool_blue">#64b5f6</color>
+    <color name="ror_yellow">#ffca28</color>
+    <color name="border">#444444</color>
+    <color name="button_bg">#333333</color>
+    <color name="chart_bg">#070a12</color>
+</resources>

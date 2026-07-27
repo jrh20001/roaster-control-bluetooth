@@ -1,0 +1,15 @@
+coffee-roaster-server-core/
+pdfs/
+v2.0/
+docs/
+python/.venv/
+
+# Android build artifacts
+v2.1/.gradle/
+v2.1/app/build/
+v2.1/local.properties
+v2.1/gradle/wrapper/gradle-wrapper.jar
+
+# OS files
+.DS_Store
+Thumbs.db

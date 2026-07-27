@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">RoastLink Control</string>
+    <string name="not_connected">Not connected</string>
+    <string name="connecting">Connecting…</string>
+    <string name="connected_to">Connected to %s</string>
+    <string name="bt_scanning">Scanning for devices…</string>
+    <string name="bt_select_device">Select a RoastLink CORE device</string>
+    <string name="bt_not_available">Bluetooth is not available on this device</string>
+    <string name="start_logging">START LOGGING</string>
+    <string name="stop_logging">STOP LOGGING</string>
+    <string name="fan_label">Fan</string>
+    <string name="heater_label">Heater</string>
+    <string name="mode_run">RUN</string>
+    <string name="mode_cool">COOL</string>
+    <string name="toggle_cool">Toggle Run/Cool</string>
+    <string name="bean_type_hint">generic</string>
+    <string name="batch_size_hint">Batch Size (g)</string>
+    <string name="saved_message">Saved to %s</string>
+    <string name="no_data">No data logged.</string>
+    <string name="share">Share</string>
+    <string name="error_export">Failed to export</string>
+</resources>

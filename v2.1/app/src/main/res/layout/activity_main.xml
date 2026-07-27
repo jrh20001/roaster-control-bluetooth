@@ -1,0 +1,380 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#1e1e1e">
+
+    <!-- Sidebar: halved sizes -->
+    <ScrollView
+        android:id="@+id/sidebar"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#2d2d2d"
+        android:padding="4dp"
+        app:layout_constraintWidth_percent="0.20"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal">
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="SR800"
+                android:textColor="#e0e0e0"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Bean Type -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bean:"
+                android:textColor="#e0e0e0"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/beanTypeInput"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:background="#333"
+                android:padding="5dp"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:hint="generic"
+                android:textColorHint="#666"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Batch Size -->
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Batch(g):"
+                android:textColor="#e0e0e0"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+            <EditText
+                android:id="@+id/batchSizeInput"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:background="#333"
+                android:padding="5dp"
+                android:textSize="11sp"
+                android:textColor="#ffffff"
+                android:inputType="number"
+                android:hint="0"
+                android:textColorHint="#666"
+                android:layout_marginBottom="6dp" />
+
+            <!-- START/STOP Logging -->
+            <Button
+                android:id="@+id/startStopBtn"
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:text="START"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:textColor="#ffffff"
+                android:background="#4CAF50"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Connection Status -->
+            <TextView
+                android:id="@+id/connectionStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Not connected"
+                android:textColor="#9aa4bf"
+                android:textSize="11sp"
+                android:gravity="center"
+                android:layout_marginBottom="8dp" />
+
+            <!-- Fan Control -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Fan"
+                android:textColor="#e0e0e0"
+                android:textSize="11sp"
+                android:layout_marginBottom="4dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/fanDown"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:text="−"
+                    android:textSize="14sp"
+                    android:background="#444"
+                    android:textColor="#fff" />
+                <TextView
+                    android:id="@+id/fanValue"
+                    android:layout_width="34dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="#4EA1FF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/fanUp"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:text="+"
+                    android:textSize="14sp"
+                    android:background="#444"
+                    android:textColor="#fff" />
+            </LinearLayout>
+
+            <!-- Heater Control -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Heater"
+                android:textColor="#e0e0e0"
+                android:textSize="11sp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="4dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+                <Button
+                    android:id="@+id/heaterDown"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:text="−"
+                    android:textSize="14sp"
+                    android:background="#444"
+                    android:textColor="#fff" />
+                <TextView
+                    android:id="@+id/heaterValue"
+                    android:layout_width="34dp"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="0"
+                    android:textColor="#4EA1FF"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+                <Button
+                    android:id="@+id/heaterUp"
+                    android:layout_width="34dp"
+                    android:layout_height="30dp"
+                    android:text="+"
+                    android:textSize="14sp"
+                    android:background="#444"
+                    android:textColor="#fff" />
+            </LinearLayout>
+
+            <!-- Mode Toggle -->
+            <Button
+                android:id="@+id/modeToggle"
+                android:layout_width="match_parent"
+                android:layout_height="32dp"
+                android:text="RUN/COOL"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:background="#444"
+                android:textColor="#fff"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="2dp" />
+            <TextView
+                android:id="@+id/modeDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="RUN"
+                android:textColor="#ff5252"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="6dp" />
+
+            <!-- Settings Button -->
+            <Button
+                android:id="@+id/settingsBtn"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:text="Bluetooth"
+                android:textSize="13sp"
+                android:background="#333"
+                android:textColor="#4EA1FF"
+                android:layout_marginBottom="5dp" />
+
+            <!-- Export Message -->
+            <TextView
+                android:id="@+id/exportMessage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#81c784"
+                android:textSize="11sp"
+                android:gravity="center"
+                android:visibility="gone" />
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Graph Panel -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/graphPanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="#1e1e1e"
+        app:layout_constraintWidth_percent="0.80"
+        app:layout_constraintStart_toEndOf="@id/sidebar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <!-- Temperature Graph: 80% of graph panel height -->
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/tempChart"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="#070a12"
+            android:layout_margin="2dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toTopOf="@id/controlChart"
+            app:layout_constraintVertical_weight="4" />
+
+        <!-- Control Graph: 20% of graph panel height -->
+        <com.github.mikephil.charting.charts.LineChart
+            android:id="@+id/controlChart"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="#070a12"
+            android:layout_margin="2dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tempChart"
+            app:layout_constraintVertical_weight="1" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Device List Dialog -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/deviceDialog"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#99000000"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="400dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#2d2d2d"
+            android:padding="20dp"
+            android:elevation="8dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Bluetooth Devices"
+                android:textColor="#e0e0e0"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="10dp" />
+
+            <Button
+                android:id="@+id/scanBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Scan for devices"
+                android:textSize="16sp"
+                android:textColor="#ffffff"
+                android:background="#4EA1FF"
+                android:layout_marginBottom="10dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Or connect by MAC address:"
+                android:textColor="#9aa4bf"
+                android:textSize="14sp"
+                android:layout_marginBottom="4dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/macInput"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:background="#333"
+                    android:padding="8dp"
+                    android:textSize="14sp"
+                    android:textColor="#ffffff"
+                    android:text="1C:DB:D4:74:5E:9D"
+                    android:inputType="text"
+                    android:textAllCaps="true" />
+
+                <Button
+                    android:id="@+id/connectMacBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:text="Connect"
+                    android:textSize="14sp"
+                    android:textColor="#ffffff"
+                    android:background="#4CAF50"
+                    android:paddingHorizontal="16dp" />
+
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/scanStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#9aa4bf"
+                android:textSize="14sp"
+                android:gravity="center"
+                android:layout_marginBottom="10dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/deviceList"
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                android:background="#1e1e1e" />
+
+            <Button
+                android:id="@+id/closeDialogBtn"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Close"
+                android:textSize="16sp"
+                android:textColor="#9aa4bf"
+                android:background="#333"
+                android:layout_marginTop="10dp" />
+
+        </LinearLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
